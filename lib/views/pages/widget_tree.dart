@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:learn/data/notifiers.dart';
 import 'package:learn/views/pages/home_page.dart';
 import 'package:learn/views/pages/profile_page.dart';
 import '../../widgets/navbar_widget.dart';
@@ -10,7 +11,9 @@ class WidgetTree extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(title: Text('Flutter'),centerTitle: true),
-      body: pages.elementAt(1),
+      body: ValueListenableBuilder(valueListenable: selectedPageNotifier, builder: (context, selectedpage, child) {
+        return pages.elementAt(selectedpage);
+      },),
       bottomNavigationBar: NavBarWidget(),
     );
   }
